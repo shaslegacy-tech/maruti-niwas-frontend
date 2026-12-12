@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight, Copy, Lock, LockOpen, MessageCircle } from "lucide-react";
 import { Fragment, type ReactNode, useCallback, useState } from "react";
-import { type Summary, closeMonth, getSummary, getSummaryHistory, reopenMonth } from "@/lib/api";
+import { type Summary, closeMonth, getSummary, getSummaryHistory, reopenMonth } from "../lib/api";
 import { inr } from "../lib/format";
 
 const monthName = (y: number, m: number, style: "long" | "short" = "long") =>

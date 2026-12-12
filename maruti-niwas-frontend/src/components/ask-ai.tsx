@@ -19,7 +19,7 @@ export function AskAi() {
   const scroller = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => { getAiStatus().then(setStatus).catch(() => setStatus(null)); }, []);
+  useEffect(() => { getAiStatus().then((value) => setStatus(value as unknown as AiStatus)).catch(() => setStatus(null)); }, []);
 
   useEffect(() => {
     if (!open) return;

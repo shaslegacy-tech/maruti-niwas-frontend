@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
-import { MeetingDetailView } from "@/components/meeting-detail";
-import { TABS, type Tab } from "@/components/meeting-shared";
-import { getMe, getMeeting } from "@/lib/api.server";
+import { MeetingDetailView } from "../../../components/meeting-detail";
+import { TABS, type Tab } from "../../../components/meeting-shared";
+import { getMe, getMeeting } from "../../../lib/api.server";
 
 export const dynamic = "force-dynamic";
 

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Check, X } from "lucide-react";
 import { type FormEvent, useCallback, useState } from "react";
-import { type ApprovalItem, approveNotice, approveResolution, approveTransaction, getApprovals, rejectNotice, rejectResolution, rejectTransaction } from "@/lib/api";
+import { type ApprovalItem, approveNotice, approveResolution, approveTransaction, getApprovals, rejectNotice, rejectResolution, rejectTransaction } from "../lib/api";
 import { inr } from "../lib/format";
 import { Modal } from "./modal";
 import { when } from "./resident-shared";
