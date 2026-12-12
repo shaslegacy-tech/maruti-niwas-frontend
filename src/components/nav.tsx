@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgeCheck, Bell, CalendarDays, Sparkles, Building2, Contact, Download, FolderOpen, Home, Inbox, KeyRound, Landmark, LayoutDashboard, LogOut, Megaphone, MessageSquareWarning, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
+import { BadgeCheck, Bell, CalendarDays, Lightbulb, Sparkles, Building2, Contact, Download, FolderOpen, Home, Inbox, KeyRound, Landmark, LayoutDashboard, LogOut, Megaphone, MessageSquareWarning, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Me } from "@/lib/api";
@@ -12,6 +12,7 @@ const COMMITTEE = ["TREASURER", "SECRETARY", "CHAIRMAN"];   // Secretary and Cha
 
 // `roles` decides who sees each item. Add SECRETARY / CHAIRMAN / RESIDENT here as their screens ship.
 const RESIDENT = ["RESIDENT"];
+const EVERYONE = ["RESIDENT", "TREASURER", "SECRETARY", "CHAIRMAN"];
 
 const ITEMS = [
   { href: "/", label: "Home", icon: Home, roles: RESIDENT },
@@ -35,6 +36,7 @@ const ITEMS = [
   { href: "/balances", label: "Balances", icon: Landmark, roles: COMMITTEE },
   { href: "/report", label: "Report", icon: ScrollText, roles: COMMITTEE },
   { href: "/exports", label: "Exports", icon: Download, roles: COMMITTEE },
+  { href: "/insights", label: "Insights", icon: Lightbulb, roles: EVERYONE },
   { href: "/ai-usage", label: "AI usage", icon: Sparkles, roles: FINANCE_VIEW },
   { href: "/audit", label: "Audit", icon: ShieldCheck, roles: COMMITTEE },
 ];
@@ -46,8 +48,8 @@ const visible = (me: Me | null) =>
 export function Sidebar({ me, onLogout }: { me: Me | null; onLogout: () => void }) {
   const path = usePathname();
   return (
-    <aside className="glass fixed inset-y-3 left-3 hidden w-56 flex-col p-4 md:flex">
-      <div className="mb-8 flex items-center gap-2.5 px-2">
+    <aside className="glass fixed inset-y-3 left-3 hidden w-56 flex-col overflow-hidden p-4 md:flex">
+      <div className="mb-6 flex shrink-0 items-center gap-2.5 px-2">
         <span className="grid size-9 place-items-center rounded-xl bg-accent/15 text-accent">
           <Building2 className="size-5" />
         </span>
@@ -56,7 +58,7 @@ export function Sidebar({ me, onLogout }: { me: Me | null; onLogout: () => void 
           <p className="text-xs text-muted">Society accounts</p>
         </div>
       </div>
-      <nav className="flex flex-col gap-1">
+      <nav aria-label="Main navigation" className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain pr-1">
         {visible(me).map(({ href, label, icon: Icon, roles }) => (
           <Link key={`${href}:${label}:${roles.join()}`} href={href}
                 className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition ${
@@ -66,7 +68,7 @@ export function Sidebar({ me, onLogout }: { me: Me | null; onLogout: () => void 
         ))}
       </nav>
       {me && (
-        <div className="mt-auto flex items-center gap-2 rounded-xl bg-foreground/5 p-2.5">
+        <div className="mt-3 flex shrink-0 items-center gap-2 rounded-xl bg-foreground/5 p-2.5">
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent/20 text-xs font-semibold text-accent">
             {me.fullName.charAt(0).toUpperCase()}
           </span>

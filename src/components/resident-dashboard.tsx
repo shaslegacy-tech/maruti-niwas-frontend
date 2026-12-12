@@ -10,7 +10,7 @@ import { inr, shortDate } from "@/lib/format";
 import { Modal } from "./modal";
 import { ContactForm, STATUS, when } from "./resident-shared";
 
-export function ResidentDashboard({ home: initial }: { home: ResidentHome }) {
+export function ResidentDashboard({ home: initial, insights }: { home: ResidentHome; insights?: React.ReactNode }) {
   const [home, setHome] = useState(initial);
   const [editing, setEditing] = useState(false);
   const { flat, currentMonth: cm } = home;
@@ -42,6 +42,8 @@ export function ResidentDashboard({ home: initial }: { home: ResidentHome }) {
         </div>
         <ThemeToggle />
       </header>
+
+      {insights}
 
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {tiles.map((t, i) => (
