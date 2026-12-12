@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { type Me, getMe, logout } from "@/lib/api";
+import { AskAi } from "./ask-ai";
 import { MobileNav, Sidebar } from "./nav";
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -34,6 +35,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <main className="mx-auto max-w-6xl px-4 pb-28 pt-6 md:px-6 md:pb-10">{children}</main>
       </div>
       <MobileNav me={me} onLogout={signOut} />
+      {me && !me.mustChangePassword && <AskAi />}
     </>
   );
 }

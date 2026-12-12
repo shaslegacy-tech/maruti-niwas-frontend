@@ -564,3 +564,17 @@ export interface BackupStatus {
   lastVerifiedAt?: string | null; lastVerifyOk?: boolean | null; lastVerifyError?: string | null;
 }
 export interface BackupStatusResponse { configured: boolean; readable?: boolean; status?: BackupStatus; serverTime?: string }
+
+// ---- Society AI ----
+import type { AiAnswer, AiStatus } from "@/lib/ai";
+export const getAiStatus = () => request<AiStatus>("/api/ai/status");
+export const askAi = (question: string, history: { role: string; text: string }[]) =>
+  request<AiAnswer>("/api/ai/ask", { method: "POST", body: JSON.stringify({ question, history }) });
+export interface AiUsage {
+  enabled: boolean; provider: string; model: string; days: number; requests: number; aiRequests: number; basicRequests: number;
+  denied: number; errors: number; limited: number; notUnderstood: number; avgAiLatencyMs: number;
+  inputTokens: number; outputTokens: number; tokensThisMonth: number; monthlyTokenBudget: number; estimatedCostUsd: number | null;
+  questionLogging: boolean; byRole: Record<string, number>;
+  byTools: { tools: string; count: number }[]; topQuestions: { question: string; count: number }[];
+  failures: { question: string | null; outcome: string; errorCode: string | null; at: string }[];
+}
