@@ -1,12 +1,13 @@
 "use client";
 
-import { BadgeCheck, Bell, CalendarDays, Building2, Contact, Download, FolderOpen, Home, Inbox, KeyRound, Landmark, LayoutDashboard, LogOut, Megaphone, MessageSquareWarning, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
+import { BadgeCheck, Bell, CalendarDays, Sparkles, Building2, Contact, Download, FolderOpen, Home, Inbox, KeyRound, Landmark, LayoutDashboard, LogOut, Megaphone, MessageSquareWarning, Receipt, ScrollText, ShieldCheck, UserCog, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Me } from "@/lib/api";
 
 const TREASURER = ["TREASURER"];
 const CHAIRMAN = ["CHAIRMAN"];
+const FINANCE_VIEW = ["TREASURER", "CHAIRMAN"];
 const COMMITTEE = ["TREASURER", "SECRETARY", "CHAIRMAN"];   // Secretary and Chairman read the books; only the treasurer changes them
 
 // `roles` decides who sees each item. Add SECRETARY / CHAIRMAN / RESIDENT here as their screens ship.
@@ -34,6 +35,7 @@ const ITEMS = [
   { href: "/balances", label: "Balances", icon: Landmark, roles: COMMITTEE },
   { href: "/report", label: "Report", icon: ScrollText, roles: COMMITTEE },
   { href: "/exports", label: "Exports", icon: Download, roles: COMMITTEE },
+  { href: "/ai-usage", label: "AI usage", icon: Sparkles, roles: FINANCE_VIEW },
   { href: "/audit", label: "Audit", icon: ShieldCheck, roles: COMMITTEE },
 ];
 
