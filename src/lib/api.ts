@@ -578,3 +578,25 @@ export interface AiUsage {
   byTools: { tools: string; count: number }[]; topQuestions: { question: string; count: number }[];
   failures: { question: string | null; outcome: string; errorCode: string | null; at: string }[];
 }
+
+// ---- Insights (financial summary, alerts, reminders, society health) ----
+export interface InsightReminder { id: string; priority: "URGENT" | "HIGH" | "MEDIUM" | "LOW"; title: string; detail: string; link: string; linkLabel: string }
+export interface InsightAlert { id: string; area: "FINANCIAL" | "OPERATIONAL"; severity: "HIGH" | "WARNING" | "INFO"; title: string; detail: string; link: string }
+export interface HealthArea { key: string; label: string; status: "GOOD" | "ATTENTION" | "ACTION"; statusLabel: string; summary: string }
+export interface InsightHealth {
+  overall: "STABLE" | "NEEDS ATTENTION" | "ACTION NEEDED"; areas: HealthArea[]; goingWell: string[]; needsAttention: string[];
+  recommendations: { text: string; link: string; linkLabel: string }[];
+}
+export interface InsightChange { amount: number; pct: number | null; direction: "UP" | "DOWN" | "SAME" }
+export interface InsightFinancial {
+  month: string | number[];
+  figures: { opening: number; maintenance: number; otherIncome: number; expenses: number; adjustments: number; closing: number; expected: number; paidFlats: number; totalFlats: number };
+  identityOk: boolean; collectionPct: number | null;
+  vsPrevCollection: InsightChange | null; vsPrevExpenses: InsightChange | null;
+  categories: { category: string; amount: number; sharePct: number }[];
+  collectionTrend: string; expenseTrend: string; runwayMonths: number | null; hasPrevious: boolean; lines: string[];
+}
+export interface InsightsOverview {
+  role: string; health: InsightHealth | null; alerts: InsightAlert[]; reminders: InsightReminder[];
+  financial: InsightFinancial | null; financialLast: InsightFinancial | null; generatedAt: string;
+}

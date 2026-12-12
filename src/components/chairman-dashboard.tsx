@@ -10,7 +10,7 @@ import { inr } from "@/lib/format";
 const TYPE_LABEL = { NOTICE: "Important notice", RESOLUTION: "Important decision", TRANSACTION: "Ledger entry" } as const;
 
 /** The Chairman's view: the society at a glance, and what needs his decision. He supervises; he does not edit. */
-export async function ChairmanDashboard() {
+export async function ChairmanDashboard({ insights }: { insights?: React.ReactNode } = {}) {
   const [d, approvals, complaints] = await Promise.all([getDashboard(), getApprovals(), getComplaintsSummary()]);
   const month = d.monthLabel.split(" ")[0];
   const pendingFlats = d.totalFlats - d.flatsPaid;
@@ -25,6 +25,8 @@ export async function ChairmanDashboard() {
         </div>
         <ThemeToggle />
       </header>
+
+      {insights}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard index={0} label="Society balance" value={d.totalBalance} icon={<Landmark className="size-4" />}

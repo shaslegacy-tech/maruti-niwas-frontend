@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
-      <body className="min-h-screen" suppressHydrationWarning>
+      <body className="min-h-screen">
         <Shell>{children}</Shell>
       </body>
     </html>

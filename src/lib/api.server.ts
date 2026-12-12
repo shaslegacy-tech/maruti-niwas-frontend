@@ -49,3 +49,4 @@ export const getMyMeetings = () => get<ResidentMeetingLine[]>("/api/me/meetings"
 export const getReviewSummary = () => get<ReviewSummary>("/api/transactions/review-summary");
 export const getBackupStatus = () => get<BackupStatusResponse>("/api/system/backup-status");
 export const getAiUsage = (days = 30) => get<import("@/lib/api").AiUsage>(`/api/ai/usage?days=${days}`);
+export const getInsights = () => get<import("@/lib/api").InsightsOverview>("/api/insights");

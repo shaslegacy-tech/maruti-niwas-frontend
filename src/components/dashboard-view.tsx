@@ -8,7 +8,7 @@ import { getApprovalsSummary, getBackupStatus, getClaimsSummary, getComplaintsSu
 import { backupProblem } from "@/lib/backup";
 import { inr } from "@/lib/format";
 
-export async function DashboardView({ showClaims = true, showApprovals = false }: { showClaims?: boolean; showApprovals?: boolean } = {}) {
+export async function DashboardView({ showClaims = true, showApprovals = false, insights }: { showClaims?: boolean; showApprovals?: boolean; insights?: React.ReactNode } = {}) {
   const d = await getDashboard();
   const claims = showClaims ? await getClaimsSummary() : { pending: 0 };
   const complaints = await getComplaintsSummary();
@@ -45,6 +45,8 @@ export async function DashboardView({ showClaims = true, showApprovals = false }
           <span className="ml-auto text-xs underline">Open</span>
         </Link>
       )}
+
+      {insights}
 
       {backup && (
         <div role="alert" className={`mb-4 flex items-center gap-3 rounded-xl px-4 py-3 text-sm ${

@@ -82,16 +82,16 @@ export function AskAi() {
               </div>
             </header>
 
-            <div ref={scroller} className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4">
+            <div ref={scroller} className="min-h-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto px-4 py-4">
               {messages.length === 0 && (
                 <p className="text-sm text-muted">Ask about your society in English, Hindi or Hinglish. I only look things up: I never change anything.</p>
               )}
               {messages.map((m) => (
-                <div key={m.id} className={m.role === "user" ? "flex justify-end" : ""}>
+                <div key={m.id} className={`min-w-0 ${m.role === "user" ? "flex justify-end" : "w-full"}`}>
                   {m.role === "user" ? (
-                    <p className="max-w-[85%] rounded-2xl bg-accent px-3.5 py-2 text-sm text-white">{m.text}</p>
+                    <p className="max-w-[85%] break-words rounded-2xl bg-accent px-3.5 py-2 text-sm text-white">{m.text}</p>
                   ) : (
-                    <div className="max-w-full space-y-2.5 rounded-2xl bg-foreground/5 p-3">
+                    <div className="w-full min-w-0 max-w-full space-y-2.5 overflow-hidden rounded-2xl bg-foreground/5 p-3">
                       <p className={`whitespace-pre-wrap break-words text-sm ${m.denied ? "text-expense" : ""}`}>{m.text}</p>
                       {m.blocks && m.blocks.length > 0 && <AiBlocks blocks={m.blocks} />}
                       {m.notice && <p className="text-[11px] text-muted">{m.notice}</p>}
